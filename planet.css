@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #02040a;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#planetCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    touch-action: none;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 48px;
+
+    background: rgba(2, 5, 12, 0.85);
+    border-bottom: 1px solid rgba(100, 150, 220, 0.15);
+
+    z-index: 10;
+}
+
+.back {
+    color: #91a8c2;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.back:hover {
+    color: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #399dff;
+}
+
+.status {
+    color: #37dba7;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.status span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #37dba7;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+main {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.title {
+    position: absolute;
+    top: 17%;
+    left: 4.5%;
+}
+
+.subtitle {
+    color: #399dff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.title h1 {
+    font-size: clamp(32px, 5vw, 70px);
+    letter-spacing: 3px;
+}
+
+.title p {
+    color: #8da2bd;
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+.control-panel {
+    pointer-events: auto;
+
+    position: absolute;
+    right: 35px;
+    top: 50%;
+
+    transform: translateY(-42%);
+
+    width: 290px;
+    max-height: 75vh;
+    overflow-y: auto;
+
+    padding: 23px;
+
+    background: rgba(5, 13, 28, 0.94);
+
+    border: 1px solid rgba(75, 145, 255, 0.25);
+    border-radius: 13px;
+
+    backdrop-filter: blur(15px);
+}
+
+.panel-title {
+    color: #58a8ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.section-label {
+    color: #879ab4;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.planet-types {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+}
+
+.type-btn {
+    padding: 10px 5px;
+
+    background: #0b1930;
+    border: 1px solid #1c3454;
+    border-radius: 5px;
+
+    color: #9bb0ca;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.type-btn:hover {
+    border-color: #559eff;
+    color: white;
+}
+
+.type-btn.active {
+    background: rgba(50, 130, 255, 0.2);
+    border-color: #559eff;
+    color: #75b5ff;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(120, 160, 220, 0.17);
+    margin: 22px 0;
+}
+
+.control {
+    margin-bottom: 22px;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 12px;
+
+    color: #a5b7ce;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.control-label strong {
+    color: #65aaff;
+    font-size: 12px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #559cff;
+    cursor: pointer;
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 35px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 18px 0;
+
+    color: #a5b7ce;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.toggle-row input {
+    width: 17px;
+    height: 17px;
+    accent-color: #559cff;
+    cursor: pointer;
+}
+
+.save-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+
+    background: linear-gradient(100deg, #1764b7, #318fff);
+
+    border: none;
+    border-radius: 5px;
+
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.save-status {
+    color: #43dfa5;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.camera-hint {
+    position: absolute;
+    left: 4.5%;
+    bottom: 45px;
+
+    color: #607994;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+.planet-name {
+    position: absolute;
+    left: 50%;
+    bottom: 38px;
+
+    transform: translateX(-50%);
+
+    color: #9bb8d8;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+@media(max-width: 750px) {
+
+    .header {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .back {
+        font-size: 9px;
+    }
+
+    .status {
+        font-size: 8px;
+    }
+
+    .title {
+        top: 12%;
+        left: 20px;
+    }
+
+    .title h1 {
+        font-size: 35px;
+    }
+
+    .control-panel {
+        right: 12px;
+        bottom: 12px;
+        top: auto;
+        transform: none;
+
+        width: 235px;
+        max-height: 60vh;
+
+        padding: 15px;
+    }
+
+    .camera-hint {
+        display: none;
+    }
+
+    .planet-name {
+        left: 30%;
+        bottom: 25px;
+        font-size: 9px;
+    }
+}

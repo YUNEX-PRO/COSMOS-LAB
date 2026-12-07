@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMOS LAB — Explore The Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<canvas id="space"></canvas>
+
+<header>
+    <div class="logo">COSMOS<span>LAB</span></div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#simulators">SIMULATORS</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+    </div>
+</header>
+
+<main id="home">
+
+    <div class="content">
+
+        <div class="tag">✦ YOUR UNIVERSE AWAITS</div>
+
+        <h1>
+            EXPLORE<br>
+            <span>THE UNKNOWN.</span>
+        </h1>
+
+        <p>
+            Discover distant worlds, explore black holes
+            and experiment with the mysteries of the universe.
+        </p>
+
+        <a href="#simulators" class="start-btn">
+            START EXPLORING <span>→</span>
+        </a>
+
+        <div class="stats">
+
+            <div>
+                <strong>∞</strong>
+                <small>DISCOVERIES</small>
+            </div>
+
+            <div>
+                <strong>04</strong>
+                <small>SIMULATORS</small>
+            </div>
+
+            <div>
+                <strong>3D</strong>
+                <small>EXPERIENCE</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="planet-label">
+        <span>01 / DEEP SPACE</span>
+        <span>UNKNOWN TERRITORY</span>
+    </div>
+
+    <div class="scroll-indicator">
+        SCROLL TO EXPLORE
+        <span></span>
+    </div>
+
+</main>
+
+<section id="simulators">
+
+    <div class="section-heading">
+        <div>
+            <span>YOUR NEXT DESTINATION</span>
+            <h2>CHOOSE YOUR MISSION</h2>
+        </div>
+
+        <div class="section-counter">
+            AVAILABLE SIMULATORS <strong>04 / 04</strong>
+        </div>
+    </div>
+
+    <div class="cards">
+
+        <!-- BLACK HOLE -->
+
+        <article class="card blackhole-card">
+
+            <div class="card-visual">
+                <div class="blackhole-orbit"></div>
+                <div class="blackhole-core"></div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-number">01 / GRAVITY</div>
+
+                <h3>BLACK HOLE</h3>
+
+                <p>
+                    Explore extreme gravity and discover
+                    the mysteries of black holes.
+                </p>
+
+                <a href="blackhole.html" class="play-button">
+                    <span>PLAY</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+        </article>
+
+        <!-- PLANET CREATOR -->
+
+        <article class="card planet-card">
+
+            <div class="card-visual">
+                <div class="planet-sphere"></div>
+                <div class="planet-ring"></div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-number">02 / CREATION</div>
+
+                <h3>PLANET CREATOR</h3>
+
+                <p>
+                    Design your own planets, change their
+                    appearance and create new worlds.
+                </p>
+
+                <a href="planet.html" class="play-button">
+                    <span>PLAY</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+        </article>
+
+        <!-- SPACE FLIGHT -->
+
+        <article class="card flight-card">
+
+            <div class="card-visual">
+                <div class="flight-planet"></div>
+
+                <div class="spaceship">
+                    <div class="ship-wing"></div>
+                    <div class="ship-body"></div>
+                    <div class="ship-engine"></div>
+                </div>
+
+                <div class="flight-stars"></div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-number">03 / EXPLORATION</div>
+
+                <h3>SPACE FLIGHT</h3>
+
+                <p>
+                    Take control of your spacecraft and
+                    travel through the universe.
+                </p>
+
+                <a href="spaceflight.html" class="play-button">
+                    <span>PLAY</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+        </article>
+
+        <!-- ASTEROID LAB -->
+
+        <article class="card asteroid-card">
+
+            <div class="card-visual">
+                <div class="asteroid-main"></div>
+                <div class="asteroid-small asteroid-small-one"></div>
+                <div class="asteroid-small asteroid-small-two"></div>
+            </div>
+
+            <div class="card-content">
+                <div class="card-number">04 / RESEARCH</div>
+
+                <h3>ASTEROID LAB</h3>
+
+                <p>
+                    Study different asteroids and experiment
+                    with cosmic impact simulations.
+                </p>
+
+                <a href="asteroidlab.html" class="play-button">
+                    <span>PLAY</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section id="about" class="about-section">
+
+    <div class="about-content">
+        <span>ABOUT THE PROJECT</span>
+
+        <h2>THE UNIVERSE<br>IS YOUR PLAYGROUND.</h2>
+
+        <p>
+            COSMOS LAB is an interactive space exploration
+            project where science meets technology.
+            Discover, experiment and explore the unknown.
+        </p>
+    </div>
+
+    <div class="about-decoration">
+        <div class="about-orbit"></div>
+        <div class="about-planet"></div>
+    </div>
+
+</section>
+
+<footer>
+    <div class="footer-logo">COSMOS<span>LAB</span></div>
+
+    <p>COSMOS LAB © 2026 — EXPLORE THE UNKNOWN</p>
+
+    <span class="footer-status">ALL SYSTEMS OPERATIONAL</span>
+</footer>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

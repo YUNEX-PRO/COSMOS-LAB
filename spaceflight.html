@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMOS LAB — Space Flight</title>
+    <link rel="stylesheet" href="spaceflight.css">
+</head>
+<body>
+
+    <div id="loading">INITIALIZING SPACE FLIGHT...</div>
+
+    <div id="hud">
+        <div class="topbar">
+            <div class="logo">COSMOS <span>LAB</span></div>
+            <div class="mode">SPACE FLIGHT SIMULATOR</div>
+            <a href="index.html" class="exit">← EXIT</a>
+        </div>
+
+        <div class="left-panel">
+            <div class="panel-title">FLIGHT TELEMETRY</div>
+            <div class="stat">SPEED <span id="speed">0</span> <small>km/s</small></div>
+            <div class="stat">ALTITUDE <span id="altitude">0</span> <small>km</small></div>
+            <div class="stat">DIRECTION <span id="direction">0°</span></div>
+            <div class="stat">ENGINE <span id="engine">IDLE</span></div>
+        </div>
+
+        <div class="right-panel">
+            <div class="panel-title">NEARBY OBJECTS</div>
+            <div id="nearby">Deep Space</div>
+            <div class="object-info" id="objectInfo">
+                No object detected
+            </div>
+        </div>
+
+        <div class="bottom-panel">
+            <div class="controls">
+                <span>W / S — ACCELERATE</span>
+                <span>A / D — TURN</span>
+                <span>Q / E — VERTICAL MOVEMENT</span>
+                <span>SHIFT — BOOST</span>
+                <span>MOUSE — CAMERA</span>
+                <span>SCROLL — ZOOM</span>
+            </div>
+        </div>
+
+        <div class="crosshair">+</div>
+    </div>
+
+    <script type="module" src="spaceflight.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PLANET CREATOR | COSMOS LAB</title>
+
+    <link rel="stylesheet" href="planet.css">
+</head>
+
+<body>
+
+    <canvas id="planetCanvas"></canvas>
+
+    <header class="header">
+
+        <a href="index.html" class="back">
+            ← BACK TO COSMOS LAB
+        </a>
+
+        <div class="logo">
+            COSMOS<span>LAB</span>
+        </div>
+
+        <div class="status">
+            <span></span>
+            CREATOR ACTIVE
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="title">
+
+            <div class="subtitle">
+                SIMULATION 02
+            </div>
+
+            <h1>PLANET CREATOR</h1>
+
+            <p>
+                Create your own world in the universe.
+            </p>
+
+        </section>
+
+        <section class="control-panel">
+
+            <div class="panel-title">
+                PLANET CONFIGURATION
+            </div>
+
+            <div class="section-label">
+                PLANET TYPE
+            </div>
+
+            <div class="planet-types">
+
+                <button class="type-btn active" data-type="earth">
+                    EARTH
+                </button>
+
+                <button class="type-btn" data-type="mars">
+                    MARS
+                </button>
+
+                <button class="type-btn" data-type="ice">
+                    ICE
+                </button>
+
+                <button class="type-btn" data-type="lava">
+                    LAVA
+                </button>
+
+                <button class="type-btn" data-type="gas">
+                    GAS GIANT
+                </button>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control">
+
+                <div class="control-label">
+                    <span>PLANET SIZE</span>
+                    <strong id="sizeValue">1.0x</strong>
+                </div>
+
+                <input
+                    type="range"
+                    id="sizeSlider"
+                    min="0.5"
+                    max="2"
+                    step="0.1"
+                    value="1"
+                >
+
+            </div>
+
+            <div class="control">
+
+                <div class="control-label">
+                    <span>ROTATION SPEED</span>
+                    <strong id="rotationValue">1.0x</strong>
+                </div>
+
+                <input
+                    type="range"
+                    id="rotationSlider"
+                    min="0"
+                    max="3"
+                    step="0.1"
+                    value="1"
+                >
+
+            </div>
+
+            <div class="control">
+
+                <div class="control-label">
+                    <span>SURFACE COLOR</span>
+                </div>
+
+                <input
+                    type="color"
+                    id="surfaceColor"
+                    value="#26834f"
+                >
+
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="toggle-row">
+
+                <span>ATMOSPHERE</span>
+
+                <input
+                    type="checkbox"
+                    id="atmosphereToggle"
+                    checked
+                >
+
+            </div>
+
+            <div class="control" id="atmosphereColorControl">
+
+                <div class="control-label">
+                    <span>ATMOSPHERE COLOR</span>
+                </div>
+
+                <input
+                    type="color"
+                    id="atmosphereColor"
+                    value="#4b9dff"
+                >
+
+            </div>
+
+            <div class="toggle-row">
+
+                <span>CLOUDS</span>
+
+                <input
+                    type="checkbox"
+                    id="cloudsToggle"
+                    checked
+                >
+
+            </div>
+
+            <button id="savePlanet" class="save-button">
+                SAVE PLANET ↓
+            </button>
+
+            <div class="save-status" id="saveStatus"></div>
+
+        </section>
+
+        <div class="camera-hint">
+            DRAG — ROTATE PLANET<br>
+            SCROLL — ZOOM
+        </div>
+
+        <div class="planet-name" id="planetName">
+            PLANET EARTH
+        </div>
+
+    </main>
+
+    <script type="module" src="planet.js"></script>
+
+</body>
+</html>

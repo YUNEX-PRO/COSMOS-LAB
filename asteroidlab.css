@@ -1,0 +1,353 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #02040b;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    display: block;
+    z-index: 0;
+}
+
+#loading {
+    position: fixed;
+    inset: 0;
+    background: #02040b;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: #54dfff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    transition: opacity 0.7s;
+}
+
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 2px solid rgba(80, 200, 255, 0.15);
+    border-top: 2px solid #52dfff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#hud {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.topbar {
+    height: 75px;
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.8),
+        transparent
+    );
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #45dfff;
+}
+
+.page-title {
+    color: #829db4;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.exit-button {
+    pointer-events: auto;
+    color: #a3c3d9;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 12px 20px;
+    border: 1px solid rgba(80, 190, 255, 0.25);
+    transition: 0.2s;
+}
+
+.exit-button:hover {
+    background: rgba(65, 180, 255, 0.15);
+    color: white;
+}
+
+.interface {
+    position: absolute;
+    top: 100px;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.left-panel,
+.right-panel {
+    width: 260px;
+    padding: 22px;
+    background: rgba(3, 12, 26, 0.83);
+    border: 1px solid rgba(85, 190, 255, 0.2);
+    backdrop-filter: blur(12px);
+    pointer-events: auto;
+}
+
+.section-heading {
+    color: #55dfff;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.asteroid-name {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.description {
+    color: #8299ad;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(100, 180, 255, 0.15);
+    margin: 22px 0;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 17px 0;
+    font-size: 10px;
+}
+
+.data-row span {
+    color: #829bb2;
+    letter-spacing: 1px;
+}
+
+.data-row strong {
+    color: #e8f5ff;
+    font-size: 10px;
+}
+
+.status-online {
+    color: #55e9ae !important;
+}
+
+.type-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.type-button {
+    padding: 11px 5px;
+    border: 1px solid rgba(80, 190, 255, 0.2);
+    background: rgba(20, 45, 70, 0.3);
+    color: #8ba8bf;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.type-button:hover,
+.type-button.active {
+    color: white;
+    background: rgba(50, 170, 255, 0.2);
+    border-color: #42caff;
+}
+
+.control-group {
+    margin-bottom: 25px;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.control-label span {
+    color: #91a9be;
+}
+
+.control-label strong {
+    color: #52dfff;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 4px;
+    appearance: none;
+    background: rgba(75, 180, 255, 0.25);
+    outline: none;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #54dfff;
+    box-shadow: 0 0 10px rgba(80, 210, 255, 0.6);
+}
+
+.action-button,
+.impact-button {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 10px;
+    background: rgba(30, 80, 120, 0.18);
+    border: 1px solid rgba(80, 180, 255, 0.25);
+    color: #b4d4e9;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    background: rgba(50, 160, 255, 0.2);
+    border-color: #53caff;
+    color: white;
+}
+
+.impact-button {
+    margin-top: 8px;
+    background: rgba(190, 75, 35, 0.15);
+    border-color: rgba(255, 120, 65, 0.4);
+    color: #ffad7e;
+}
+
+.impact-button:hover {
+    background: rgba(220, 85, 35, 0.3);
+    color: white;
+}
+
+.simulation-info {
+    margin-top: 12px;
+    color: #7f9bb2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.bottom-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+    );
+}
+
+.bottom-info span {
+    color: #819bb0;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(100, 220, 255, 0.65);
+    font-size: 20px;
+    font-weight: 200;
+    pointer-events: none;
+}
+
+#impactFlash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@media (max-width: 850px) {
+    .interface {
+        left: 10px;
+        right: 10px;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 220px;
+        padding: 15px;
+    }
+
+    .bottom-info {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .page-title {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .interface {
+        top: 85px;
+        gap: 10px;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 50%;
+        padding: 10px;
+    }
+
+    .section-heading {
+        font-size: 8px;
+    }
+
+    .bottom-info {
+        display: none;
+    }
+}

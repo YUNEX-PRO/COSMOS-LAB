@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMOS LAB — Asteroid Lab</title>
+    <link rel="stylesheet" href="asteroidlab.css">
+</head>
+<body>
+
+    <div id="loading">
+        <div class="loader"></div>
+        <p>INITIALIZING ASTEROID LAB</p>
+    </div>
+
+    <div id="hud">
+
+        <header class="topbar">
+            <div class="logo">COSMOS <span>LAB</span></div>
+
+            <div class="page-title">
+                ASTEROID RESEARCH FACILITY
+            </div>
+
+            <a href="index.html" class="exit-button">← EXIT</a>
+        </header>
+
+        <main class="interface">
+
+            <section class="left-panel">
+
+                <div class="section-heading">
+                    ASTEROID INFORMATION
+                </div>
+
+                <div class="asteroid-name" id="asteroidName">
+                    ASTEROID 001
+                </div>
+
+                <div class="description" id="asteroidDescription">
+                    Rocky celestial body.
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="data-row">
+                    <span>DIAMETER</span>
+                    <strong id="diameterValue">1.0 km</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>COMPOSITION</span>
+                    <strong id="compositionValue">ROCKY</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>ROTATION</span>
+                    <strong id="rotationValue">1.0x</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>STATUS</span>
+                    <strong class="status-online" id="statusValue">STABLE</strong>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="section-heading">
+                    ASTEROID TYPE
+                </div>
+
+                <div class="type-buttons">
+                    <button class="type-button active" data-type="rocky">
+                        ROCKY
+                    </button>
+
+                    <button class="type-button" data-type="metal">
+                        METALLIC
+                    </button>
+
+                    <button class="type-button" data-type="ice">
+                        ICY
+                    </button>
+
+                    <button class="type-button" data-type="carbon">
+                        CARBON
+                    </button>
+                </div>
+
+            </section>
+
+            <section class="right-panel">
+
+                <div class="section-heading">
+                    ASTEROID CONFIGURATION
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>SIZE</span>
+                        <strong id="sizeLabel">1.0x</strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="sizeSlider"
+                        min="0.5"
+                        max="2.5"
+                        step="0.1"
+                        value="1"
+                    >
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>ROTATION SPEED</span>
+                        <strong id="speedLabel">1.0x</strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="speedSlider"
+                        min="0"
+                        max="5"
+                        step="0.1"
+                        value="1"
+                    >
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="section-heading">
+                    SIMULATION
+                </div>
+
+                <button class="action-button" id="pauseButton">
+                    PAUSE ROTATION
+                </button>
+
+                <button class="action-button" id="resetButton">
+                    RESET ASTEROID
+                </button>
+
+                <button class="impact-button" id="impactButton">
+                    START IMPACT SIMULATION
+                </button>
+
+                <div class="simulation-info" id="simulationInfo">
+                    System ready. Awaiting commands.
+                </div>
+
+            </section>
+
+        </main>
+
+        <div class="bottom-info">
+            <span>DRAG — ROTATE VIEW</span>
+            <span>SCROLL — ZOOM</span>
+            <span>SPACE — PAUSE</span>
+            <span>COSMOS LAB RESEARCH SYSTEM</span>
+        </div>
+
+        <div class="crosshair">+</div>
+
+        <div id="impactFlash"></div>
+
+    </div>
+
+    <script type="module" src="asteroidlab.js"></script>
+
+</body>
+</html>
